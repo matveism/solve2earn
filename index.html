@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brand</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, pink, beige);
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.logo { height: 70px; }
+
+/* NAV */
+.nav {
+  display: flex;
+  gap: 20px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav a {
+  cursor: pointer;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.nav a:hover {
+  background: rgba(0,0,0,0.1);
+}
+
+/* USER */
+.user-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  background: blue;
+  color: white;
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 10px;
+}
+
+/* SECTIONS */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px 100px;
+}
+
+.section {
+  display: none;
+  padding: 60px 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.section.active {
+  display: block;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  justify-content: space-around;
+  padding: 10px 0;
+  z-index: 999;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+}
+
+.bottom-nav svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* MOBILE */
+@media (max-width:768px) {
+  .nav { display: none; }
+  .bottom-nav { display: flex; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img class="logo" src="https://i.postimg.cc/qB5yHWPx/9d6e702e-fe6c-4f65-86fd-234bcf5ed77a-removebg-preview.png">
+
+  <nav class="nav">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('earn')">Earn</a>
+    <a onclick="showPage('shop')">Shop</a>
+    <a onclick="showPage('leaders')">Leaders</a>
+    <a onclick="showPage('help')">Help</a>
+    <a onclick="showPage('chat')">Chat</a>
+  </nav>
+
+  <div class="user-panel">
+    <div class="avatar">M<span class="badge">33</span></div>
+    <div>45 💎</div>
+  </div>
+</header>
+
+<main>
+
+  <div id="home" class="section active">
+    <h2>Home</h2>
+    <p>Dashboard overview.</p>
+  </div>
+
+  <div id="earn" class="section">
+    <h2>Earn</h2>
+    <p>Complete tasks to earn points.</p>
+  </div>
+
+  <div id="shop" class="section">
+    <h2>Shop</h2>
+    <p>Redeem rewards here.</p>
+  </div>
+
+  <div id="leaders" class="section">
+    <h2>Leaders</h2>
+    <p>Top ranking users.</p>
+  </div>
+
+  <div id="help" class="section">
+    <h2>Help</h2>
+    <p>Support center.</p>
+  </div>
+
+  <div id="chat" class="section">
+    <h2>Chat</h2>
+    <p>Community chat room.</p>
+  </div>
+
+</main>
+
+<!-- MOBILE BOTTOM NAV (WITH SVG ICONS) -->
+<nav class="bottom-nav">
+
+  <a onclick="showPage('earn')">
+    <!-- wallet -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/>
+      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-4a2 2 0 0 1 0-4h4a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/>
+    </svg>
+    Earn
+  </a>
+
+  <a onclick="showPage('shop')">
+    <!-- cart -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="21" r="1"/>
+      <circle cx="19" cy="21" r="1"/>
+      <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+    </svg>
+    Shop
+  </a>
+
+  <a onclick="showPage('leaders')">
+    <!-- trophy -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+      <path d="M4 22h16"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </svg>
+    Leaders
+  </a>
+
+  <a onclick="showPage('help')">
+    <!-- help -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+      <path d="M12 17h.01"/>
+    </svg>
+    Help
+  </a>
+
+  <a onclick="showPage('chat')">
+    <!-- chat -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+    </svg>
+    Chat
+  </a>
+
+</nav>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.section').forEach(sec => {
+    sec.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
