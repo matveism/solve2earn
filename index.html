@@ -64,7 +64,7 @@ header {
   border-radius: 50%;
   background: #e5e7eb;
   display: flex;
-  align-items: center;
+    align-items: center;
   justify-content: center;
   font-weight: bold;
   position: relative;
@@ -168,17 +168,31 @@ main {
 
   <div id="earn" class="section">
     <h2>Earn</h2>
-    <p>Complete tasks to earn points.</p>
+    <p>Loading tasks...</p>
   </div>
 
   <div id="shop" class="section">
     <h2>Shop</h2>
     <p>Redeem rewards here.</p>
+
+    <div style="padding:15px; background:white; border-radius:12px;">
+      <h3>Amazon Voucher — 100 pts</h3>
+
+      <input id="redeem-email" placeholder="Enter your email" 
+        style="padding:8px; width:100%; border-radius:8px; border:1px solid #ccc;">
+
+      <button onclick="redeemAmazon()" 
+        style="margin-top:10px; padding:10px 15px; background:#333; color:white; border:none; border-radius:8px;">
+        Redeem
+      </button>
+
+      <div id="redeem-status" style="margin-top:10px; font-size:14px;"></div>
+    </div>
   </div>
 
   <div id="leaders" class="section">
     <h2>Leaders</h2>
-    <p>Top ranking users.</p>
+    <p>Loading...</p>
   </div>
 
   <div id="help" class="section">
@@ -193,12 +207,11 @@ main {
 
 </main>
 
-<!-- MOBILE BOTTOM NAV (WITH SVG ICONS) -->
+<!-- MOBILE BOTTOM NAV -->
 <nav class="bottom-nav">
 
   <a onclick="showPage('earn')">
-    <!-- wallet -->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/>
       <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-4a2 2 0 0 1 0-4h4a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/>
     </svg>
@@ -206,8 +219,7 @@ main {
   </a>
 
   <a onclick="showPage('shop')">
-    <!-- cart -->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="8" cy="21" r="1"/>
       <circle cx="19" cy="21" r="1"/>
       <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
@@ -216,8 +228,7 @@ main {
   </a>
 
   <a onclick="showPage('leaders')">
-    <!-- trophy -->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
       <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
       <path d="M4 22h16"/>
@@ -229,8 +240,7 @@ main {
   </a>
 
   <a onclick="showPage('help')">
-    <!-- help -->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="12" cy="12" r="10"/>
       <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
       <path d="M12 17h.01"/>
@@ -239,8 +249,7 @@ main {
   </a>
 
   <a onclick="showPage('chat')">
-    <!-- chat -->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
     </svg>
     Chat
@@ -250,11 +259,132 @@ main {
 
 <script>
 function showPage(id) {
-  document.querySelectorAll('.section').forEach(sec => {
-    sec.classList.remove('active');
-  });
-
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+
+  if (id === "earn") loadEarn1();
+  if (id === "leaders") loadLeaders();
+}
+
+/* ============================
+   EARN1 — CAPTCHA SYSTEM
+============================ */
+
+const earn1URL = "YOUR_EARN1_CSV_URL_HERE";
+
+async function loadEarn1() {
+  const res = await fetch(earn1URL);
+  const text = await res.text();
+  const rows = text.trim().split("\n").map(r => r.split(","));
+
+  rows.shift();
+
+  const data = rows.map(r => ({
+    CaptchaID: r[0],
+    UserReply: r[1],
+    Amount: r[2],
+    status: r[3]
+  }));
+
+  renderEarn1(data);
+}
+
+function renderEarn1(data) {
+  const earnDiv = document.getElementById("earn");
+  earnDiv.innerHTML = `
+    <h2>Earn</h2>
+    <p>Complete captcha to earn points.</p>
+    <div id="captcha-box"></div>
+  `;
+
+  const box = document.getElementById("captcha-box");
+
+  data.forEach((row, i) => {
+    box.innerHTML += `
+      <div style="padding:15px; margin:10px 0; background:white; border-radius:10px;">
+        <b>Captcha #${i+1}</b><br>
+        <div style="margin:5px 0; font-size:18px;">${row.CaptchaID}</div>
+
+        <input id="reply-${i}" placeholder="Enter answer" 
+          style="padding:8px; width:100%; border-radius:8px; border:1px solid #ccc;">
+
+        <button onclick="submitCaptcha(${i}, '${row.CaptchaID}', '${row.UserReply}', '${row.Amount}')" 
+          style="margin-top:10px; padding:8px 15px; border:none; background:#333; color:white; border-radius:8px;">
+          Submit
+        </button>
+
+        <div id="status-${i}" style="margin-top:8px; font-size:14px; color:#555;"></div>
+      </div>
+    `;
+  });
+}
+
+function submitCaptcha(index, captchaID, correctReply, amount) {
+  const userInput = document.getElementById(`reply-${index}`).value.trim();
+  const statusBox = document.getElementById(`status-${index}`);
+
+  if (userInput === correctReply) {
+    statusBox.innerHTML = `✔ Correct — Status: <b>Pending</b>`;
+  } else {
+    statusBox.innerHTML = `✖ Incorrect — No reward`;
+  }
+}
+
+/* ============================
+   SHOP — AMAZON REDEEM
+============================ */
+
+function redeemAmazon() {
+  const email = document.getElementById("redeem-email").value.trim();
+  const status = document.getElementById("redeem-status");
+
+  if (!email.includes("@")) {
+    status.innerHTML = "Invalid email";
+    return;
+  }
+
+  status.innerHTML = "Request submitted. You will receive your voucher soon.";
+}
+
+/* ============================
+   LEADERS — TOP 10
+============================ */
+
+const leadersURL = "YOUR_LEADERS_CSV_URL_HERE";
+
+async function loadLeaders() {
+  const res = await fetch(leadersURL);
+  const text = await res.text();
+  const rows = text.trim().split("\n").map(r => r.split(","));
+
+  rows.shift();
+
+  const users = rows.map(r => ({
+    key: r[0],
+    avatar: r[1],
+    lvl: r[2],
+    balance: Number(r[3])
+  }));
+
+  users.sort((a,b) => b.balance - a.balance);
+
+  renderLeaders(users.slice(0,10));
+}
+
+function renderLeaders(list) {
+  const div = document.getElementById("leaders");
+  div.innerHTML = `<h2>Leaders</h2><p>Top 10 users</p>`;
+
+  list.forEach((u, i) => {
+    div.innerHTML += `
+      <div style="padding:12px; margin:8px 0; background:white; border-radius:10px;">
+        <b>Stage ${i+1}</b><br>
+        <img src="${u.avatar}" style="width:40px; height:40px; border-radius:50%;"><br>
+        <b>${u.key}</b><br>
+        Balance: ${u.balance}
+      </div>
+    `;
+  });
 }
 </script>
 
